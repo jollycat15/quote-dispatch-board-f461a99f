@@ -1,0 +1,316 @@
+/*
+ * Base rules for the building blocks and the finishing rules for Naive UI controls. Tailwind preflight is OFF, so
+ * nothing resets the browser defaults: these are the few rules every CRM app page sets itself. The file is imported once
+ * by ./index.js. Page rules are scoped to what the blocks own (.app-root, which AppProviders renders, and .app-page,
+ * which AppPage renders), so importing a block never restyles a page that does not use them. :where() keeps the
+ * specificity of the bare element selectors. The rules on .n-* classes only touch Naive components, and only where the
+ * theme (src/theme/ghl-theme.js) has no key for the look. Use tokens (var(--gray-900), var(--app-font-size-*)) or
+ * Tailwind classes; never raw hex.
+ */
+:root {
+  color-scheme: light;
+}
+
+/* The canvas behind an app page (AppPage has no min-height, so short pages must not leave a white strip). */
+body:has(.app-root) {
+  margin: 0;
+  font-family: var(--app-font-family-base);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--gray-900);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body:has(.app-page) {
+  background-color: var(--gray-50);
+}
+
+/* Body copy is near-black (gray-900); the theme only colours Naive's own text. */
+.app-root {
+  font-family: var(--app-font-family-base);
+  color: var(--gray-900);
+}
+
+/* Preflight's border rule, so Tailwind `border` / `border-b` classes draw a line (gray-200 by default). */
+:where(.app-root) *,
+:where(.app-root) ::before,
+:where(.app-root) ::after {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--gray-200);
+}
+
+/*
+ * Naive renders modals, drawers and dropdown/popover/select menus under <body>, outside .app-root, so give their
+ * content the same border reset (a Tailwind `border-b` row in a dialog body must draw). Zero specificity (the whole
+ * selector is in :where), so Naive's own class-level borders are untouched; only while the page uses AppProviders.
+ */
+:where(body:has(.app-root) :is(.n-modal-container, .n-drawer-container, .v-binder-follower-container) *),
+:where(body:has(.app-root) :is(.n-modal-container, .n-drawer-container, .v-binder-follower-container) ::before),
+:where(body:has(.app-root) :is(.n-modal-container, .n-drawer-container, .v-binder-follower-container) ::after) {
+  box-sizing: border-box;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--gray-200);
+}
+
+/* Headings: CRM type tokens, not browser defaults (28px black h1). Prefer <AppText>; these cover bare tags. */
+:where(.app-root) :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+}
+:where(.app-root) h1 {
+  font-size: var(--app-font-size-4xl);
+  line-height: 30px;
+  font-weight: var(--app-font-weight-bold);
+  color: var(--gray-900);
+}
+:where(.app-root) h2 {
+  font-size: var(--app-font-size-2xl);
+  line-height: 24px;
+  font-weight: var(--app-font-weight-semibold);
+  color: var(--gray-900);
+}
+:where(.app-root) :is(h3, h4) {
+  font-size: var(--app-font-size-lg);
+  line-height: 20px;
+  font-weight: var(--app-font-weight-semibold);
+  color: var(--gray-900);
+}
+:where(.app-root) :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+:where(.app-root) a {
+  color: var(--primary-600);
+  text-decoration: none;
+}
+:where(.app-root) a:hover {
+  color: var(--primary-700);
+}
+
+/* Table headers align with their cells (the browser centres <th>; nothing resets it). */
+:where(.app-root) th {
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.app-root) *,
+  :where(.app-root) ::before,
+  :where(.app-root) ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Naive controls: what the theme has no key for ---- */
+
+/* Buttons: a 4px primary-100 ring on focus (gray-100 on the gray secondary; error / success / warning get their own tint). */
+.n-button:focus-visible {
+  outline: 4px solid var(--primary-100);
+  outline-offset: 0;
+}
+.n-button.n-button--default-type:focus-visible {
+  outline-color: var(--gray-100);
+}
+.n-button.n-button--error-type:focus-visible {
+  outline-color: var(--error-100);
+}
+.n-button.n-button--success-type:focus-visible {
+  outline-color: var(--success-100);
+}
+.n-button.n-button--warning-type:focus-visible {
+  outline-color: var(--warning-100);
+}
+
+/* Icon-only buttons (an #icon slot and no label) are square: icon + 8px sides + the 1px borders = the button's height. */
+.n-button:not(:has(.n-button__content)) {
+  padding: 0 7px;
+}
+.n-button.n-button--tiny-type:not(:has(.n-button__content)) {
+  padding: 0 5px;
+}
+.n-button.n-button--large-type:not(:has(.n-button__content)) {
+  padding: 0 9px;
+}
+.n-button:not(:has(.n-button__content)) .n-button__icon {
+  margin: 0;
+}
+
+/* Bordered buttons (primary, secondary, coloured) carry the CRM's 1px xs shadow; text and ghost buttons have none. */
+.n-button:has(> .n-button__border) {
+  box-shadow: var(--shadow-xs);
+}
+
+/*
+ * The blue variants. Naive has one shared secondary / tertiary / quaternary colour, not one per type, so these set the
+ * button's own custom properties (!important beats the inline values Naive writes).
+ *   secondary blue = <NButton type="primary" ghost>: white fill, primary-300 border, primary-700 text
+ *   tertiary blue  = <NButton type="primary" secondary>: primary-50 fill, primary-700 text
+ *   ghost blue     = <NButton type="primary" quaternary>: no fill, primary-700 text, primary-100 on hover
+ */
+.n-button.n-button--primary-type.n-button--ghost {
+  --n-color: var(--base-white) !important;
+  --n-color-hover: var(--primary-50) !important;
+  --n-color-pressed: var(--primary-100) !important;
+  --n-color-focus: var(--primary-50) !important;
+  --n-border: 1px solid var(--primary-300) !important;
+  --n-border-hover: 1px solid var(--primary-300) !important;
+  --n-border-pressed: 1px solid var(--primary-300) !important;
+  --n-border-focus: 1px solid var(--primary-300) !important;
+}
+.n-button.n-button--primary-type.n-button--secondary {
+  --n-color: var(--primary-50) !important;
+  --n-color-hover: var(--primary-100) !important;
+  --n-color-pressed: var(--primary-200) !important;
+  --n-color-focus: var(--primary-100) !important;
+  --n-text-color: var(--primary-700) !important;
+  --n-text-color-hover: var(--primary-800) !important;
+  --n-text-color-pressed: var(--primary-900) !important;
+  --n-text-color-focus: var(--primary-800) !important;
+  --n-text-color-disabled: var(--primary-300) !important;
+}
+.n-button.n-button--primary-type[style*='--n-color: transparent'] {
+  --n-color-hover: var(--primary-100) !important;
+  --n-color-pressed: var(--primary-200) !important;
+  --n-color-focus: var(--primary-100) !important;
+  --n-text-color: var(--primary-700) !important;
+  --n-text-color-hover: var(--primary-800) !important;
+  --n-text-color-pressed: var(--primary-900) !important;
+  --n-text-color-focus: var(--primary-800) !important;
+  --n-text-color-disabled: var(--primary-300) !important;
+}
+
+/* Data table (HighRise defaults), whatever props the page passes: a 1px frame with a 4px radius, vertical gridlines
+   between columns, no rule under the last row (the frame draws it) and a 35px header row. */
+.n-data-table .n-data-table-wrapper {
+  border: 1px solid var(--n-merged-border-color);
+  border-radius: var(--n-border-radius);
+  overflow: hidden;
+}
+.n-data-table .n-data-table-th:not(.n-data-table-th--last),
+.n-data-table .n-data-table-td:not(.n-data-table-td--last-col) {
+  border-right: 1px solid var(--n-merged-border-color);
+}
+.n-data-table.n-data-table .n-data-table-td.n-data-table-td--last-row {
+  border-bottom-color: transparent;
+}
+.n-data-table .n-data-table-th:not(.n-data-table-th--selection) {
+  line-height: 18px;
+}
+/* Pagination: AppPagination's "Previous" / "Next" are HighRise secondary buttons (white, gray-300 border). */
+.n-pagination > .n-pagination-item:first-child,
+.n-pagination > .n-pagination-item:last-child {
+  padding: 0 12px;
+  border: 1px solid var(--gray-300);
+  background-color: var(--base-white);
+}
+.n-pagination > .n-pagination-item:first-child:not(.n-pagination-item--disabled):hover,
+.n-pagination > .n-pagination-item:last-child:not(.n-pagination-item--disabled):hover {
+  background-color: var(--gray-50);
+}
+
+/* Alerts: 13px title on an 18px line, 12px body (Naive's own title is 16px). Toasts (AppProviders' ToastHost adds app-alert-toast) are one step larger. */
+.n-alert .n-alert-body .n-alert-body__title {
+  font-size: var(--n-font-size);
+  line-height: 18px;
+}
+.n-alert .n-alert-body .n-alert-body__content {
+  font-size: 12px;
+}
+.n-alert.app-alert-toast .n-alert-body .n-alert-body__title {
+  font-size: 14px;
+  line-height: 20px;
+}
+.n-alert.app-alert-toast .n-alert-body .n-alert-body__content {
+  font-size: 13px;
+}
+
+/* Segmented filter buttons (NRadioButton): semibold with 10px sides, like the CRM's content switcher; gray-50 under the
+   hovered one, and the selected one goes primary-100 with a primary-200 border on hover. */
+.n-radio-button {
+  font-weight: 600;
+}
+.n-radio-group .n-radio-button {
+  padding: 0 10px;
+}
+.n-radio-button:not(.n-radio-button--checked):not(.n-radio-button--disabled):hover {
+  background-color: var(--gray-50);
+}
+.n-radio-button.n-radio-button--checked:hover {
+  background-color: var(--primary-100);
+  border-color: var(--primary-200);
+}
+
+/* Select menu rows: 13px text on an 18px line plus 4px padding is the CRM's 26px row (Naive's line is 1.5). The checkmark
+   overlays the row's own 8px right inset instead of reserving 20px more. */
+.n-select-menu .n-base-select-option {
+  line-height: 18px;
+}
+.n-base-select-menu .n-base-select-option.n-base-select-option--show-checkmark {
+  padding-right: var(--n-option-padding-right);
+}
+
+/* The closed select: text on a 17px line and the xs shadow, like the CRM's (the theme has no key for either). */
+.n-base-selection {
+  line-height: 17px;
+  box-shadow: var(--shadow-xs);
+}
+
+/* Form labels sit on a 20px line and messages on an 18px line (Naive's are 1.25). */
+.n-form-item .n-form-item-label {
+  line-height: 20px;
+}
+.n-form-item .n-form-item-feedback-wrapper {
+  line-height: 18px;
+}
+
+/* Date picker days are medium weight. */
+.n-date-panel .n-date-panel-date {
+  font-weight: var(--app-font-weight-medium);
+}
+
+/* Empty: icon, text and extra 16px apart. */
+.n-empty {
+  gap: 16px;
+}
+.n-empty .n-empty__icon + .n-empty__description,
+.n-empty .n-empty__extra {
+  margin-top: 0;
+}
+
+/* Drawer close button: takes the header's type, like the CRM's (the browser gives buttons their own font). */
+.n-drawer-header .n-drawer-header__close {
+  font: inherit;
+}
+
+/* Select and dropdown menus carry a 1px gray-300 border (dropdowns have no shadow, see the theme). */
+.n-select-menu,
+.n-dropdown-menu {
+  border: 1px solid var(--gray-300);
+}
+
+/* Line tabs: a primary-50 tint under the hovered tab. */
+.n-tabs.n-tabs--line-type .n-tabs-tab:not(.n-tabs-tab--active):not(.n-tabs-tab--disabled):hover {
+  background-color: var(--primary-50);
+}
+
+/* Segmented tabs: a rail that hugs its tabs instead of spanning the page. */
+.n-tabs.n-tabs--segment-type .n-tabs-rail {
+  width: fit-content;
+}
+
+/* Modal scrim: the CRM's dark gray-900 at 70%, not Naive's black at 40% (drawers keep Naive's 30% black, as the CRM's do). */
+.n-modal-mask {
+  background-color: var(--app-backdrop-color) !important;
+}
+
+/* Avatars: primary-700 initials on primary-100 (Naive paints them white). */
+.n-avatar {
+  color: var(--primary-700);
+}
+
+/* Time picker: the selected row is tinted primary-50, not the hover gray. */
+.n-time-picker-col__item--active::before {
+  background-color: var(--primary-50);
+}

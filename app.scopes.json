@@ -1,0 +1,28 @@
+{
+  "note": "Written by App Studio from the HighLevel operations the server code calls. Do not edit: the builder rewrites it.",
+  "registryVersion": "3d5912df1a9e3028",
+  "scopes": [
+    "calendars.readonly",
+    "calendars/events.readonly",
+    "contacts.readonly",
+    "contacts.write",
+    "opportunities.readonly",
+    "opportunities.write",
+    "users.readonly"
+  ],
+  "operations": [
+    "calendars.get-calendar-events",
+    "calendars.get-calendars",
+    "contacts.add-tags",
+    "contacts.get-contact",
+    "opportunities.get-opportunity",
+    "opportunities.get-pipelines",
+    "opportunities.search-opportunity",
+    "opportunities.update-opportunity",
+    "users.search-users"
+  ],
+  "webhookEvents": [
+    "AppointmentCreate"
+  ],
+  "scopeUnknown": []
+}
