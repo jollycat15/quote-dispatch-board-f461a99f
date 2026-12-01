@@ -34,3 +34,4 @@ This project was made before the local-run kit, so only `npm run build` works he
 When a pull is not applied, the GitHub tab names the file and the reason.
 
 This file was added by App Studio. You can replace it with your own README; pull it into App Studio so it is kept. If you only delete it, the next push adds it again.
+<!-- r076-gh-moved -->
