@@ -1,13 +1,13 @@
-<!-- app-studio:generated v1 body-sha256=8e4e10133950 -->
+<!-- app-studio:generated v1 body-sha256=3a3584566311 -->
 # AGENTS.md: HighLevel App Studio app
 
-This repository is a copy of a HighLevel App Studio project. Every version saved in App Studio is pushed to `main`. App Studio takes your pushes to `main` after it checks them.
+This repository is a copy of a HighLevel App Studio project. Every version saved in App Studio is pushed to `app-studio/v6`. App Studio takes your pushes to `app-studio/v6` after it checks them.
 
 ## Git
-- Push to `main` only. Never force-push, rebase or amend commits that are already pushed: App Studio's history would be lost.
-- Run `git pull --rebase` before you start and again before you push. App Studio commits to `main` too.
+- Push to `app-studio/v6` only. Never force-push, rebase or amend commits that are already pushed: App Studio's history would be lost.
+- Run `git pull --rebase` before you start and again before you push. App Studio commits to `app-studio/v6` too.
 - Do not push while a chat turn you started in App Studio is still running. Then both sides have changed, and someone has to choose a version in the GitHub tab of the project in App Studio.
-- Several commits pushed together become one version. Keep `main` building.
+- Several commits pushed together become one version. Keep `app-studio/v6` building.
 - A push is applied by itself only when the app owner turned on "Pull from GitHub automatically" (GitHub tab in App Studio). Otherwise open the GitHub tab and choose Pull now.
 - A push never publishes. Preview, Publish and installs happen in App Studio.
 
