@@ -1,18 +1,18 @@
-<!-- app-studio:generated v1 body-sha256=25b2bbef1840 -->
+<!-- app-studio:generated v1 body-sha256=4a8ba4687cc8 -->
 # App Studio app
 
 This repository is kept in sync with a HighLevel App Studio project.
 
 ## How changes move
 
-- Every version saved in App Studio is pushed here as one commit on `main`.
-- Commits you push to `main` show up in the GitHub tab of the project in App Studio. Where pulling is turned on, **Pull now** brings them into the app after App Studio checks them.
+- Every version saved in App Studio is pushed here as one commit on `prot`.
+- Commits you push to `prot` show up in the GitHub tab of the project in App Studio. Where pulling is turned on, **Pull now** brings them into the app after App Studio checks them.
 - Preview and publishing happen in App Studio. Pushing here does not publish anything.
 
 ## Working on the code
 
 1. Clone this repository and run `npm ci`.
-2. Make your change, commit it, and push to `main`.
+2. Make your change, commit it, and push to `prot`.
 3. Open the project in App Studio, go to the GitHub tab, choose **Pull now**, then check the Preview.
 
 ## Running it on your machine

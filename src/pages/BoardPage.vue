@@ -128,3 +128,4 @@ const columns = computed(() => (isMobile.value ? allColumns.filter((c) => ['name
 <!-- rules-prot-1 -->
 <!-- rules-signed-1 -->
 <!-- rules-rs-1 -->
+<!-- rec-prot-1 -->
